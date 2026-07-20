@@ -48,10 +48,12 @@ function PizzaRow({
   pizza,
   index,
   onAdd,
+  anchorId,
 }: {
   pizza: PizzaDTO;
   index: number;
   onAdd: (pizza: PizzaDTO) => void;
+  anchorId?: string;
 }) {
   const reduceMotion = useReducedMotion();
   const isDesktop = useIsDesktop();
@@ -88,7 +90,10 @@ function PizzaRow({
   const cheapest = pizza.variants[0];
 
   return (
-    <article className="grid items-center gap-6 md:grid-cols-2 md:gap-14">
+    <article
+      id={anchorId}
+      className="grid scroll-mt-36 items-center gap-6 md:grid-cols-2 md:gap-14"
+    >
       <motion.div
         className={imageOnRight ? "md:order-2" : undefined}
         initial={imageFrom}
@@ -192,7 +197,13 @@ export function PizzaList({
   extras,
   sauces,
 }: {
-  categories: { id: string; name: string; note: string | null; items: PizzaDTO[] }[];
+  categories: {
+    id: string;
+    slug: string;
+    name: string;
+    note: string | null;
+    items: PizzaDTO[];
+  }[];
   extras: ExtraDTO[];
   sauces: SauceDTO[];
 }) {
@@ -200,11 +211,19 @@ export function PizzaList({
 
   // Globalny indeks utrzymuje rytm zygzaka między kategoriami
   let rowIndex = 0;
+  // kotwica „Sezonowe” — pierwsza pizza sezonowa na liście
+  const firstSeasonalId = categories
+    .flatMap((category) => category.items)
+    .find((pizza) => pizza.seasonal)?.id;
 
   return (
     <div className="space-y-20 sm:space-y-24">
       {categories.map((category) => (
-        <div key={category.id}>
+        <div
+          key={category.id}
+          id={`menu-${category.slug}`}
+          className="scroll-mt-36"
+        >
           <h3 className="font-display mb-2 text-2xl font-bold tracking-tight sm:text-3xl">
             {category.name}
           </h3>
@@ -218,6 +237,9 @@ export function PizzaList({
                 pizza={pizza}
                 index={rowIndex++}
                 onAdd={setSelected}
+                anchorId={
+                  pizza.id === firstSeasonalId ? "menu-sezonowe" : undefined
+                }
               />
             ))}
           </div>

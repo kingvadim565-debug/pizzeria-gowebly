@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 const HERO_CHIPS = [
@@ -13,7 +14,21 @@ export function Hero() {
         aria-hidden="true"
         className="pointer-events-none absolute -top-40 right-[-10%] h-[28rem] w-[28rem] rounded-full bg-ser/15 blur-3xl"
       />
-      <div className="mx-auto max-w-6xl px-4 pt-16 pb-20 sm:px-6 sm:pt-24 sm:pb-28">
+      {/* Koło pizzy wjeżdżające zza prawej krawędzi — balans na szerokich ekranach */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 -right-52 hidden -translate-y-1/2 lg:block xl:-right-36"
+      >
+        <Image
+          src="/images/hero-pizza.webp"
+          alt=""
+          width={1000}
+          height={1000}
+          priority
+          className="size-[34rem] rounded-full object-cover shadow-2xl shadow-tekst/40 ring-8 ring-karta xl:size-[40rem]"
+        />
+      </div>
+      <div className="mx-auto max-w-6xl px-4 pt-16 pb-20 sm:px-6 sm:pt-24 sm:pb-28 lg:pr-[21rem] xl:pr-[24rem]">
         <p className="mb-4 text-sm font-bold tracking-[0.2em] text-bazylia uppercase">
           Pizzeria w Mogilnie
         </p>

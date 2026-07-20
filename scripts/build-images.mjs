@@ -21,6 +21,10 @@ for (const file of files) {
   await sharp(path.join(srcDir, file))
     .rotate() // respektuj EXIF
     .resize({ width: 1200, height: 900, fit: "cover", position: "attention" })
+    // delikatna wspólna gradacja: odrobina ciepła i soczystości,
+    // żeby zdjęcia z różnych sesji miały zbliżoną temperaturę barw
+    .modulate({ brightness: 1.02, saturation: 1.06 })
+    .linear([1.03, 1.0, 0.96], [0, 0, 0])
     .webp({ quality: 78 })
     .toFile(out);
   console.log(`${slug}.webp`);
