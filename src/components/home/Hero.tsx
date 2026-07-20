@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { HeroPizza } from "@/components/home/HeroPizza";
 
 const HERO_CHIPS = [
   "Gruby albo cienki spód",
@@ -14,34 +14,40 @@ export function Hero() {
         aria-hidden="true"
         className="pointer-events-none absolute -top-40 right-[-10%] h-[28rem] w-[28rem] rounded-full bg-ser/15 blur-3xl"
       />
-      {/* Koło pizzy wjeżdżające zza prawej krawędzi — balans na szerokich ekranach */}
+      {/* Rotator pizzy wjeżdżający zza prawej krawędzi — balans na szerokich ekranach */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 -right-52 hidden -translate-y-1/2 lg:block xl:-right-36"
+        className="anim-fade-up pointer-events-none absolute top-1/2 -right-52 hidden -translate-y-1/2 lg:block xl:-right-36"
+        style={{ animationDelay: "350ms" }}
       >
-        <Image
-          src="/images/hero-pizza.webp"
-          alt=""
-          width={1000}
-          height={1000}
-          priority
-          className="size-[34rem] rounded-full object-cover shadow-2xl shadow-tekst/40 ring-8 ring-karta xl:size-[40rem]"
-        />
+        <HeroPizza />
       </div>
       <div className="mx-auto max-w-6xl px-4 pt-16 pb-20 sm:px-6 sm:pt-24 sm:pb-28 lg:pr-[21rem] xl:pr-[24rem]">
-        <p className="mb-4 text-sm font-bold tracking-[0.2em] text-bazylia uppercase">
+        <p
+          className="anim-fade-up mb-4 text-sm font-bold tracking-[0.2em] text-bazylia uppercase"
+          style={{ animationDelay: "0ms" }}
+        >
           Pizzeria w Mogilnie
         </p>
-        <h1 className="font-display max-w-3xl text-5xl leading-[1.05] font-bold tracking-tight sm:text-7xl">
+        <h1
+          className="font-display anim-fade-up max-w-3xl text-5xl leading-[1.05] font-bold tracking-tight sm:text-7xl"
+          style={{ animationDelay: "90ms" }}
+        >
           Pizza prosto z&nbsp;pieca,{" "}
           <span className="text-pomidor">jak ma być.</span>
         </h1>
-        <p className="mt-6 max-w-xl text-lg text-tekst-slaby">
+        <p
+          className="anim-fade-up mt-6 max-w-xl text-lg text-tekst-slaby"
+          style={{ animationDelay: "180ms" }}
+        >
           Dwadzieścia sześć pizz na grubym i cienkim cieście, pierogi
           z&nbsp;pieca i małe co nieco na początek. Zamów online — odbierzesz
           osobiście albo dowieziemy pod drzwi.
         </p>
-        <div className="mt-9 flex flex-wrap items-center gap-3">
+        <div
+          className="anim-fade-up mt-9 flex flex-wrap items-center gap-3"
+          style={{ animationDelay: "270ms" }}
+        >
           <Link
             href="/#menu"
             className="rounded-full bg-pomidor px-7 py-3.5 font-bold text-white shadow-lg shadow-pomidor/25 transition-[background-color,transform] hover:scale-[1.02] hover:bg-pomidor-hover"
@@ -55,7 +61,10 @@ export function Hero() {
             Godziny i kontakt
           </Link>
         </div>
-        <ul className="mt-12 flex flex-wrap gap-2">
+        <ul
+          className="anim-fade-up mt-12 flex flex-wrap gap-2"
+          style={{ animationDelay: "360ms" }}
+        >
           {HERO_CHIPS.map((chip) => (
             <li
               key={chip}

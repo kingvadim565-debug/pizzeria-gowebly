@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import { useCartCount, useCartStore } from "@/lib/cart/store";
 import { useHydrated } from "@/lib/use-hydrated";
 
@@ -16,6 +17,7 @@ const NAV_LINKS = [
 function CartButton() {
   const count = useCartCount();
   const openCart = useCartStore((s) => s.open);
+  const reduceMotion = useReducedMotion();
   // Licznik pojawia się po hydracji — localStorage nie istnieje na serwerze
   const mounted = useHydrated();
 
@@ -41,9 +43,15 @@ function CartButton() {
         <path d="M9 10V6a3 3 0 0 1 6 0v4" />
       </svg>
       {mounted && count > 0 && (
-        <span className="absolute -top-0.5 -right-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-pomidor px-1 text-xs font-bold text-white">
+        <motion.span
+          key={count}
+          initial={reduceMotion ? false : { scale: 0.4 }}
+          animate={{ scale: 1 }}
+          transition={{ type: "spring", stiffness: 500, damping: 18 }}
+          className="absolute -top-0.5 -right-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-pomidor px-1 text-xs font-bold text-white"
+        >
           {count}
-        </span>
+        </motion.span>
       )}
     </button>
   );

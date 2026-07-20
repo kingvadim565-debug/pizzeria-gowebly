@@ -108,7 +108,7 @@ function PizzaRow({
             width={1200}
             height={900}
             sizes="(min-width: 768px) 46vw, 92vw"
-            className="aspect-[4/3] w-full rounded-3xl object-cover shadow-xl shadow-tekst/10"
+            className="aspect-[4/3] w-full rounded-3xl object-cover shadow-xl shadow-tekst/10 transition-transform duration-300 ease-out hover:scale-[1.02] hover:-rotate-1"
           />
         ) : (
           <div

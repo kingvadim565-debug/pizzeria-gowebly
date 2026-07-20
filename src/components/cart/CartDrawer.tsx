@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { QtyStepper } from "@/components/ui/QtyStepper";
 import {
   lineDepositGr,
@@ -77,6 +78,7 @@ export function CartDrawer() {
   const close = useCartStore((s) => s.close);
   const lines = useCartStore((s) => s.lines);
   const panelRef = useRef<HTMLDivElement>(null);
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
     if (!isOpen) return;
@@ -92,25 +94,33 @@ export function CartDrawer() {
     };
   }, [isOpen, close]);
 
-  if (!isOpen) return null;
-
   const itemsGr = lines.reduce((sum, line) => sum + lineTotalGr(line), 0);
   const depositGr = lines.reduce((sum, line) => sum + lineDepositGr(line), 0);
   const totalGr = itemsGr + depositGr;
 
   return (
+    <AnimatePresence>
+      {isOpen && (
     <div className="fixed inset-0 z-50">
-      <div
+      <motion.div
         aria-hidden="true"
         className="absolute inset-0 bg-tekst/50"
         onClick={close}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.25 }}
       />
-      <div
+      <motion.div
         ref={panelRef}
         role="dialog"
         aria-modal="true"
         aria-label="Koszyk"
         tabIndex={-1}
+        initial={reduceMotion ? { opacity: 0 } : { x: "100%" }}
+        animate={reduceMotion ? { opacity: 1 } : { x: 0 }}
+        exit={reduceMotion ? { opacity: 0 } : { x: "100%" }}
+        transition={{ type: "tween", duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
         className="absolute inset-y-0 right-0 flex w-full max-w-md flex-col bg-tlo shadow-2xl outline-none"
       >
         <header className="flex items-center justify-between gap-4 border-b border-linia px-5 py-4">
@@ -185,7 +195,9 @@ export function CartDrawer() {
             </footer>
           </>
         )}
-      </div>
+      </motion.div>
     </div>
+      )}
+    </AnimatePresence>
   );
 }
