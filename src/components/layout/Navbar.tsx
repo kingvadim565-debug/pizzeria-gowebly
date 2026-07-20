@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useCartCount, useCartStore } from "@/lib/cart/store";
+import { useHydrated } from "@/lib/use-hydrated";
 
 const NAV_LINKS = [
   { href: "/#menu", label: "Menu" },
@@ -16,8 +17,7 @@ function CartButton() {
   const count = useCartCount();
   const openCart = useCartStore((s) => s.open);
   // Licznik pojawia się po hydracji — localStorage nie istnieje na serwerze
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  const mounted = useHydrated();
 
   return (
     <button

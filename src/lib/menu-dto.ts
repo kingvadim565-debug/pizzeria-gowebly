@@ -1,8 +1,10 @@
 import { DRINK_DEPOSIT_GR } from "@/lib/constants";
 import {
   parseIngredients,
+  type ExtraWithPrices,
   type MenuCategoryWithItems,
   type MenuItemWithVariants,
+  type MenuPayload,
 } from "@/lib/menu";
 
 /** Wariant pozycji w formie gotowej do serializacji dla komponentów klienckich. */
@@ -40,6 +42,35 @@ export type SimpleItemDTO = {
   /** kaucja zwrotna za sztukę (napoje) */
   depositGr: number;
 };
+
+export type ExtraDTO = {
+  id: string;
+  kind: "DODATKOWY_SER" | "DODATKOWY_SKLADNIK" | "SER_W_BRZEGU";
+  label: string;
+  /** cena w groszach per sizeId; brak wpisu = niedostępny w rozmiarze */
+  pricesBySize: Record<string, number>;
+};
+
+export type SauceDTO = {
+  id: string;
+  name: string;
+  priceGr: number;
+};
+
+export function toExtraDTO(extra: ExtraWithPrices): ExtraDTO {
+  return {
+    id: extra.id,
+    kind: extra.kind,
+    label: extra.label,
+    pricesBySize: Object.fromEntries(
+      extra.prices.map((p) => [p.sizeId, p.priceGr]),
+    ),
+  };
+}
+
+export function toSauceDTO(sauce: MenuPayload["sauces"][number]): SauceDTO {
+  return { id: sauce.id, name: sauce.name, priceGr: sauce.priceGr };
+}
 
 function variantLabel(v: MenuItemWithVariants["variants"][number]): string {
   if (v.size) return `${v.size.label} · ${v.size.cm} cm`;

@@ -1,12 +1,16 @@
 import { SectionHeading } from "@/components/home/SectionHeading";
 import { PizzaList } from "@/components/menu/PizzaList";
-import type { MenuCategoryWithItems } from "@/lib/menu";
-import { toPizzaDTO } from "@/lib/menu-dto";
+import type { MenuCategoryWithItems, MenuPayload } from "@/lib/menu";
+import { toExtraDTO, toPizzaDTO, toSauceDTO } from "@/lib/menu-dto";
 
 export function PizzaMenuSection({
   categories,
+  extras,
+  sauces,
 }: {
   categories: MenuCategoryWithItems[];
+  extras: MenuPayload["extras"];
+  sauces: MenuPayload["sauces"];
 }) {
   const dto = categories.map((category) => ({
     id: category.id,
@@ -27,7 +31,11 @@ export function PizzaMenuSection({
         title="Nasze pizze"
         note="Rozmiary: Mała 24 cm · Średnia 30 cm · Duża 35 cm · Gigant 44 cm. Sos na spód w cenie: pomidorowy, czosnkowy albo chilli."
       />
-      <PizzaList categories={dto} />
+      <PizzaList
+        categories={dto}
+        extras={extras.map(toExtraDTO)}
+        sauces={sauces.map(toSauceDTO)}
+      />
     </section>
   );
 }

@@ -26,7 +26,11 @@ export default async function HomePage() {
         </div>
       )}
       <Hero />
-      <PizzaMenuSection categories={pizzaCategories} />
+      <PizzaMenuSection
+        categories={pizzaCategories}
+        extras={menu.extras}
+        sauces={menu.sauces}
+      />
       <ExtrasSection
         extras={menu.extras}
         sauces={menu.sauces}

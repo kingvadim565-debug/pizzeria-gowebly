@@ -1,10 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { motion, useReducedMotion, type Variants } from "motion/react";
+import { PizzaConfigurator } from "@/components/menu/PizzaConfigurator";
 import { formatGr } from "@/lib/format";
-import type { PizzaDTO } from "@/lib/menu-dto";
+import type { ExtraDTO, PizzaDTO, SauceDTO } from "@/lib/menu-dto";
 
 const DESKTOP_QUERY = "(min-width: 768px)";
 
@@ -188,15 +189,17 @@ function PizzaRow({
 
 export function PizzaList({
   categories,
-  onAdd,
+  extras,
+  sauces,
 }: {
   categories: { id: string; name: string; note: string | null; items: PizzaDTO[] }[];
-  onAdd?: (pizza: PizzaDTO) => void;
+  extras: ExtraDTO[];
+  sauces: SauceDTO[];
 }) {
+  const [selected, setSelected] = useState<PizzaDTO | null>(null);
+
   // Globalny indeks utrzymuje rytm zygzaka między kategoriami
   let rowIndex = 0;
-
-  const handleAdd = onAdd ?? (() => {});
 
   return (
     <div className="space-y-20 sm:space-y-24">
@@ -214,12 +217,20 @@ export function PizzaList({
                 key={pizza.id}
                 pizza={pizza}
                 index={rowIndex++}
-                onAdd={handleAdd}
+                onAdd={setSelected}
               />
             ))}
           </div>
         </div>
       ))}
+      {selected && (
+        <PizzaConfigurator
+          pizza={selected}
+          extras={extras}
+          sauces={sauces}
+          onClose={() => setSelected(null)}
+        />
+      )}
     </div>
   );
 }
