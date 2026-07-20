@@ -1,0 +1,56 @@
+import Link from "next/link";
+
+const HERO_CHIPS = [
+  "Gruby albo cienki spód",
+  "Pierogi z pieca",
+  "Przyjmujemy płatności kartą",
+];
+
+export function Hero() {
+  return (
+    <section className="relative overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-40 right-[-10%] h-[28rem] w-[28rem] rounded-full bg-ser/15 blur-3xl"
+      />
+      <div className="mx-auto max-w-6xl px-4 pt-16 pb-20 sm:px-6 sm:pt-24 sm:pb-28">
+        <p className="mb-4 text-sm font-bold tracking-[0.2em] text-bazylia uppercase">
+          Pizzeria w Mogilnie
+        </p>
+        <h1 className="font-display max-w-3xl text-5xl leading-[1.05] font-bold tracking-tight sm:text-7xl">
+          Pizza prosto z&nbsp;pieca,{" "}
+          <span className="text-pomidor">jak ma być.</span>
+        </h1>
+        <p className="mt-6 max-w-xl text-lg text-tekst-slaby">
+          Dwadzieścia sześć pizz na grubym i cienkim cieście, pierogi
+          z&nbsp;pieca i małe co nieco na początek. Zamów online — odbierzesz
+          osobiście albo dowieziemy pod drzwi.
+        </p>
+        <div className="mt-9 flex flex-wrap items-center gap-3">
+          <Link
+            href="/#menu"
+            className="rounded-full bg-pomidor px-7 py-3.5 font-bold text-white shadow-lg shadow-pomidor/25 transition-[background-color,transform] hover:scale-[1.02] hover:bg-pomidor-hover"
+          >
+            Zamów online
+          </Link>
+          <Link
+            href="/#kontakt"
+            className="rounded-full border border-linia bg-karta px-7 py-3.5 font-bold text-tekst transition-[background-color,transform] hover:scale-[1.02] hover:bg-linia/50"
+          >
+            Godziny i kontakt
+          </Link>
+        </div>
+        <ul className="mt-12 flex flex-wrap gap-2">
+          {HERO_CHIPS.map((chip) => (
+            <li
+              key={chip}
+              className="rounded-full border border-linia bg-karta px-4 py-1.5 text-sm font-semibold text-tekst-slaby"
+            >
+              {chip}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}

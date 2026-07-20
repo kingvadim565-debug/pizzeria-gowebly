@@ -1,26 +1,59 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Paleta „pizzowa” — tokeny projektu */
+  --tlo: #f6eedf; /* kremowe ciasto — tło strony */
+  --karta: #fffdf8; /* mąka — tła kart */
+  --pomidor: #c7402d; /* główny akcent, CTA */
+  --pomidor-hover: #a33324;
+  --bazylia: #4a7040; /* akcent drugorzędny */
+  --bazylia-hover: #3c5c34;
+  --ser: #e0a742; /* badge: NOWOŚĆ / POLECANA / NAJPOPULARNIEJSZA */
+  --tekst: #2b2018; /* węgiel pieca */
+  --tekst-slaby: #6e5f50; /* tekst drugorzędny — kontrast AA na --tlo */
+  --linia: #e9dcc6; /* delikatne obramowania */
+  --brzeg: #d9a05b; /* przypieczony brzeg — drobne dekoracje */
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-tlo: var(--tlo);
+  --color-karta: var(--karta);
+  --color-pomidor: var(--pomidor);
+  --color-pomidor-hover: var(--pomidor-hover);
+  --color-bazylia: var(--bazylia);
+  --color-bazylia-hover: var(--bazylia-hover);
+  --color-ser: var(--ser);
+  --color-tekst: var(--tekst);
+  --color-tekst-slaby: var(--tekst-slaby);
+  --color-linia: var(--linia);
+  --color-brzeg: var(--brzeg);
+  --font-sans: var(--font-manrope);
+  --font-display: var(--font-fraunces);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
 }
 
+html {
+  /* sticky navbar nie zasłania celu kotwicy */
+  scroll-padding-top: 5.5rem;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--tlo);
+  color: var(--tekst);
+  font-family: var(--font-manrope), system-ui, sans-serif;
+}
+
+::selection {
+  background: var(--ser);
+  color: var(--tekst);
+}
+
+:focus-visible {
+  outline: 2px solid var(--pomidor);
+  outline-offset: 2px;
 }

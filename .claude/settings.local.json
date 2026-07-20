@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(try { $r = Invoke-WebRequest -Uri \"https://images.unsplash.com/photo-1513104890138-7c749659a591?w=100\" -Method Head -TimeoutSec 15 -UseBasicParsing; \"unsplash: $\\($r.StatusCode\\) $\\($r.Headers.'Content-Type'\\)\" } catch { \"unsplash FAIL: $\\($_.Exception.Message\\)\" }; try { $r2 = Invoke-WebRequest -Uri \"https://registry.npmjs.org/motion/latest\" -Method Head -TimeoutSec 15 -UseBasicParsing; \"npm registry: $\\($r2.StatusCode\\)\" } catch { \"npm FAIL: $\\($_.Exception.Message\\)\" })"
+    ]
+  }
+}
