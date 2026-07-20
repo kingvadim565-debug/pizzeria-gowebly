@@ -1,5 +1,6 @@
 import { Hero } from "@/components/home/Hero";
 import { OrderOnlineCTA } from "@/components/home/OrderOnlineCTA";
+import { RestaurantJsonLd } from "@/components/home/RestaurantJsonLd";
 import { ExtrasSection } from "@/components/menu/ExtrasSection";
 import { NapojeSection } from "@/components/menu/NapojeSection";
 import { PierogiSection } from "@/components/menu/PierogiSection";
@@ -18,6 +19,7 @@ export default async function HomePage() {
 
   return (
     <>
+      <RestaurantJsonLd settings={settings} />
       {settings.homeMessage && (
         <div className="border-b border-linia/70 bg-ser/25">
           <p className="mx-auto max-w-6xl px-4 py-3 text-center font-semibold sm:px-6">

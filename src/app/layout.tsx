@@ -14,13 +14,28 @@ const manrope = Manrope({
   display: "swap",
 });
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: "Pizzeria Barney — Mogilno",
     template: "%s | Pizzeria Barney",
   },
   description:
     "Pizzeria Barney w Mogilnie — pizza na grubym i cienkim cieście, pierogi z pieca, przystawki i napoje. Zamów online z dostawą lub odbiorem osobistym.",
+  openGraph: {
+    type: "website",
+    locale: "pl_PL",
+    siteName: "Pizzeria Barney",
+    title: "Pizzeria Barney — Mogilno",
+    description:
+      "Pizza na grubym i cienkim cieście, pierogi z pieca i małe co nieco. Zamów online — odbiór osobisty lub dostawa.",
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Pizza z pieca" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
 };
 
 export default function RootLayout({
