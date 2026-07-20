@@ -1,0 +1,215 @@
+// Schemat bazy pizzerii „Barney”.
+// Dev: SQLite. Produkcja: PostgreSQL — zmień `provider` na "postgresql"
+// i ustaw DATABASE_URL (szczegóły w README).
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+// ---------------------------------------------------------------------------
+// Menu
+
+model Size {
+  id        String @id // "S" | "M" | "L" | "XL"
+  label     String // Mała / Średnia / Duża / Gigant
+  cm        Int
+  sortOrder Int
+
+  variants    ItemVariant[]
+  extraPrices ExtraPrice[]
+}
+
+enum CategoryType {
+  PIZZA
+  PIEROGI
+  PRZYSTAWKA
+  NAPOJ
+}
+
+model MenuCategory {
+  id        String       @id @default(cuid())
+  slug      String       @unique // "barney" | "wloska" | "pierogi" | ...
+  name      String
+  type      CategoryType
+  note      String?
+  badge     String?
+  sortOrder Int
+
+  items MenuItem[]
+}
+
+model MenuItem {
+  id          String  @id @default(cuid())
+  categoryId  String
+  no          String? // numer w karcie, np. "16", "23A"
+  name        String
+  ingredients String // JSON: string[]
+  note        String?
+  badge       String? // NOWOŚĆ / POLECANA / NAJPOPULARNIEJSZA
+  seasonal    Boolean @default(false)
+  available   Boolean @default(true)
+  imagePath   String?
+  imageAlt    String?
+  sortOrder   Int
+
+  category MenuCategory  @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  variants ItemVariant[]
+
+  @@index([categoryId])
+}
+
+model ItemVariant {
+  id        String  @id @default(cuid())
+  itemId    String
+  sizeId    String? // pizze: rozmiar; null dla pozycji bez rozmiaru
+  label     String? // np. "3 szt." / "6 szt."
+  priceGr   Int // cena w groszach
+  sortOrder Int     @default(0)
+
+  item MenuItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  size Size?    @relation(fields: [sizeId], references: [id])
+
+  @@index([itemId])
+}
+
+enum ExtraKind {
+  DODATKOWY_SER
+  DODATKOWY_SKLADNIK
+  SER_W_BRZEGU
+}
+
+model Extra {
+  id        String    @id @default(cuid())
+  kind      ExtraKind @unique
+  label     String
+  sortOrder Int
+
+  prices ExtraPrice[]
+}
+
+model ExtraPrice {
+  id      String @id @default(cuid())
+  extraId String
+  sizeId  String
+  priceGr Int
+
+  extra Extra @relation(fields: [extraId], references: [id], onDelete: Cascade)
+  size  Size  @relation(fields: [sizeId], references: [id])
+
+  @@unique([extraId, sizeId])
+}
+
+model Sauce {
+  id        String  @id @default(cuid())
+  name      String
+  priceGr   Int
+  available Boolean @default(true)
+  sortOrder Int
+}
+
+// ---------------------------------------------------------------------------
+// Zamówienia
+
+enum OrderStatus {
+  NOWE
+  W_PRZYGOTOWANIU
+  W_DOSTAWIE
+  DO_ODBIORU
+  ZREALIZOWANE
+  ANULOWANE
+}
+
+enum Fulfillment {
+  ODBIOR
+  DOSTAWA
+}
+
+model Order {
+  id           String      @id @default(cuid())
+  number       String      @unique // np. "B-20260720-003"
+  status       OrderStatus @default(NOWE)
+  fulfillment  Fulfillment
+  street       String?
+  houseNo      String?
+  city         String?
+  customerName String
+  phone        String
+  email        String?
+  notes        String?
+  itemsGr      Int // suma pozycji (z dodatkami i sosami)
+  depositGr    Int // suma kaucji zwrotnych
+  totalGr      Int
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+
+  items OrderItem[]
+
+  @@index([status, createdAt])
+}
+
+model OrderItem {
+  id           String  @id @default(cuid())
+  orderId      String
+  kind         String // "pizza" | "danie" | "napoj"
+  name         String // snapshot — historia przeżywa edycje menu
+  variantLabel String?
+  baseSauce    String?
+  cutlery      Boolean @default(false)
+  unitPriceGr  Int
+  qty          Int
+  depositGr    Int     @default(0) // kaucja za sztukę
+  lineTotalGr  Int // (unitPriceGr + dodatki) * qty + sosy
+
+  order  Order            @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  extras OrderItemExtra[]
+
+  @@index([orderId])
+}
+
+model OrderItemExtra {
+  id          String @id @default(cuid())
+  orderItemId String
+  label       String
+  priceGr     Int
+  qty         Int    @default(1)
+
+  orderItem OrderItem @relation(fields: [orderItemId], references: [id], onDelete: Cascade)
+}
+
+// ---------------------------------------------------------------------------
+// Ustawienia i administracja
+
+model Settings {
+  id                  Int      @id @default(1)
+  phone               String
+  hours               String
+  homeMessage         String?
+  onlineOrdersEnabled Boolean  @default(true)
+  isClosed            Boolean  @default(false)
+  updatedAt           DateTime @updatedAt
+}
+
+model AdminUser {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+
+  sessions AdminSession[]
+}
+
+model AdminSession {
+  id        String   @id // SHA-256 tokenu — surowy token tylko w cookie
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  user AdminUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
