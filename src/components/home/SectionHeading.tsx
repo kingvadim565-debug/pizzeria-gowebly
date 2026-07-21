@@ -12,7 +12,7 @@ export function SectionHeading({
   id?: string;
 }) {
   return (
-    <header className="mb-10 max-w-2xl sm:mb-14">
+    <header className="mx-auto mb-10 max-w-2xl text-center sm:mb-14">
       {eyebrow && (
         <p className="mb-2 text-sm font-bold tracking-[0.2em] text-bazylia uppercase">
           {eyebrow}
@@ -20,7 +20,7 @@ export function SectionHeading({
       )}
       <h2
         id={id}
-        className="font-display flex flex-wrap items-center gap-3 text-4xl font-bold tracking-tight sm:text-5xl"
+        className="font-display flex flex-wrap items-center justify-center gap-3 text-4xl font-bold tracking-tight sm:text-5xl"
       >
         {title}
         {badge && (

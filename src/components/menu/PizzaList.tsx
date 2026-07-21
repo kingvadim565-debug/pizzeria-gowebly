@@ -224,11 +224,11 @@ export function PizzaList({
           id={`menu-${category.slug}`}
           className="scroll-mt-36"
         >
-          <h3 className="font-display mb-2 text-2xl font-bold tracking-tight sm:text-3xl">
+          <h3 className="font-display mb-2 text-center text-2xl font-bold tracking-tight sm:text-3xl">
             {category.name}
           </h3>
           {category.note && (
-            <p className="mb-8 text-tekst-slaby">{category.note}</p>
+            <p className="mb-8 text-center text-tekst-slaby">{category.note}</p>
           )}
           <div className="mt-8 space-y-16 sm:space-y-24">
             {category.items.map((pizza) => (

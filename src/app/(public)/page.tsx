@@ -1,6 +1,5 @@
 import { Hero } from "@/components/home/Hero";
 import { OrderOnlineCTA } from "@/components/home/OrderOnlineCTA";
-import { Ticker } from "@/components/home/Ticker";
 import { RestaurantJsonLd } from "@/components/home/RestaurantJsonLd";
 import { ExtrasSection } from "@/components/menu/ExtrasSection";
 import { NapojeSection } from "@/components/menu/NapojeSection";
@@ -29,7 +28,6 @@ export default async function HomePage() {
         </div>
       )}
       <Hero />
-      <Ticker />
       <PizzaMenuSection
         categories={pizzaCategories}
         extras={menu.extras}
