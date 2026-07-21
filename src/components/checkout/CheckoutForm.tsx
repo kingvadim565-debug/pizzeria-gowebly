@@ -8,6 +8,7 @@ import {
   lineTotalGr,
   useCartStore,
 } from "@/lib/cart/store";
+import { PAYMENT_METHODS, type PaymentMethodId } from "@/lib/constants";
 import { formatGr } from "@/lib/format";
 import { useHydrated } from "@/lib/use-hydrated";
 import { orderInputSchema, type OrderInput } from "@/lib/validation/order";
@@ -22,6 +23,8 @@ export function CheckoutForm() {
   const clear = useCartStore((s) => s.clear);
 
   const [fulfillment, setFulfillment] = useState<"ODBIOR" | "DOSTAWA">("ODBIOR");
+  const [paymentMethod, setPaymentMethod] =
+    useState<PaymentMethodId>("PRZY_ODBIORZE");
   const [street, setStreet] = useState("");
   const [houseNo, setHouseNo] = useState("");
   const [city, setCity] = useState("");
@@ -65,6 +68,7 @@ export function CheckoutForm() {
 
     const payload = {
       fulfillment,
+      paymentMethod,
       address:
         fulfillment === "DOSTAWA" ? { street, houseNo, city } : undefined,
       customer: { name, phone, email },
@@ -99,6 +103,7 @@ export function CheckoutForm() {
       });
       const data = (await response.json()) as {
         number?: string;
+        redirectUrl?: string | null;
         error?: string;
       };
       if (!response.ok || !data.number) {
@@ -106,7 +111,11 @@ export function CheckoutForm() {
         return;
       }
       clear();
-      router.push(`/zamowienie/potwierdzenie/${encodeURIComponent(data.number)}`);
+      // Płatność online → bramka; przy odbiorze → od razu potwierdzenie
+      router.push(
+        data.redirectUrl ??
+          `/zamowienie/potwierdzenie/${encodeURIComponent(data.number)}`,
+      );
     } catch {
       setError("Błąd połączenia. Sprawdź internet i spróbuj ponownie.");
     } finally {
@@ -149,6 +158,36 @@ export function CheckoutForm() {
                 />
                 <span className="block font-bold">{title}</span>
                 <span className="block text-sm text-tekst-slaby">{desc}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend className="font-display mb-4 text-xl font-bold">
+            Metoda płatności
+          </legend>
+          <div className="grid gap-2 sm:grid-cols-3">
+            {PAYMENT_METHODS.map((method) => (
+              <label
+                key={method.id}
+                className={`cursor-pointer rounded-2xl border px-4 py-3 transition-colors ${
+                  paymentMethod === method.id
+                    ? "border-pomidor bg-pomidor/5"
+                    : "border-linia bg-karta hover:border-brzeg"
+                }`}
+              >
+                <input
+                  type="radio"
+                  name="platnosc"
+                  checked={paymentMethod === method.id}
+                  onChange={() => setPaymentMethod(method.id)}
+                  className="sr-only"
+                />
+                <span className="block font-bold">{method.label}</span>
+                <span className="mt-0.5 block text-xs text-tekst-slaby">
+                  {method.desc}
+                </span>
               </label>
             ))}
           </div>
@@ -337,7 +376,9 @@ export function CheckoutForm() {
           </div>
         </dl>
         <p className="mt-3 text-xs text-tekst-slaby">
-          Płatność przy odbiorze lub dostawie — gotówką albo kartą.
+          {paymentMethod === "PRZY_ODBIORZE"
+            ? "Płatność przy odbiorze lub dostawie — gotówką albo kartą."
+            : "Po złożeniu zamówienia przejdziesz do płatności online."}
         </p>
         {error && (
           <p
@@ -352,7 +393,11 @@ export function CheckoutForm() {
           disabled={submitting}
           className="mt-4 w-full rounded-full bg-pomidor px-6 py-3.5 font-bold text-white transition-colors hover:bg-pomidor-hover disabled:opacity-50"
         >
-          {submitting ? "Wysyłanie…" : `Zamawiam i płacę przy odbiorze`}
+          {submitting
+            ? "Wysyłanie…"
+            : paymentMethod === "PRZY_ODBIORZE"
+              ? "Zamawiam i płacę przy odbiorze"
+              : `Zamawiam i płacę online · ${formatGr(totalGr)}`}
         </button>
       </aside>
     </form>

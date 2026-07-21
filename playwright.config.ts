@@ -9,7 +9,9 @@ export default defineConfig({
   workers: 1,
   retries: 0,
   reporter: [["list"]],
-  // dev server kompiluje strony na żądanie — pierwsze wejścia bywają wolne
+  // dev server kompiluje strony na żądanie — pierwsze wejścia (zimny start)
+  // bywają wolne, dlatego hojne limity na czas testu i asercji
+  timeout: 60_000,
   expect: { timeout: 15_000 },
   use: {
     baseURL,

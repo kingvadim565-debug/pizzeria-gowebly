@@ -118,9 +118,15 @@ pojedynczej instancji. Przy skalowaniu poziomym podmień implementację w
   (koszyk, checkout, panel).
 - **Promocja „3 sosy w cenie 2”** jest wyłącznie informacją przy sosach —
   rabat nie jest naliczany online (zgodnie ze specyfikacją).
-- Zamówienia opłacane przy odbiorze/dostawie; architektura pod płatności
-  online: interfejs `PaymentProvider` (`src/lib/payments/`) — wystarczy
-  dodać implementację Przelewy24/PayU.
+- **Metody płatności**: przy odbiorze (gotówka/karta), BLIK, karta online.
+  BLIK i karta online działają na **symulowanej bramce** (`SimulatedGateway`
+  w `src/lib/payments/`) — po złożeniu zamówienia klient trafia na ekran
+  `/zamowienie/platnosc/[nr]` oznaczony „TRYB TESTOWY”; potwierdzenie oznacza
+  zamówienie jako opłacone. **Nie są pobierane żadne prawdziwe środki ani
+  dane karty.** Aby uruchomić realne płatności: w `getPaymentProvider`
+  (`src/lib/payments/index.ts`) wywołaj API bramki (Przelewy24 / PayU /
+  Stripe) i zwróć jej `redirectUrl`, a status potwierdzaj webhookiem
+  zamiast akcji `confirmSimulatedPayment`.
 - Pozycje usunięte lub ukryte w menu nie psują historii — zamówienia
   przechowują **snapshoty** nazw i cen.
 - Brak wysyłki e-mail/SMS w MVP — pizzeria widzi zamówienia w panelu

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { PAYMENT_METHOD_LABELS } from "@/lib/constants";
 import { prisma } from "@/lib/db";
 import { formatGr } from "@/lib/format";
 import { FULFILLMENT_LABELS, ORDER_STATUS_LABELS } from "@/lib/order-status";
@@ -62,11 +63,22 @@ export default async function ConfirmationPage({
           </div>
           <div>
             <dt className="text-xs font-bold tracking-wider text-tekst-slaby uppercase">
-              Do zapłaty
+              {order.paidOnline ? "Zapłacono" : "Do zapłaty"}
             </dt>
-            <dd className="mt-1 font-bold">{formatGr(order.totalGr)}</dd>
+            <dd className="mt-1 font-bold">
+              {formatGr(order.totalGr)}
+              {order.paidOnline && (
+                <span className="ml-2 rounded-full bg-bazylia/15 px-2 py-0.5 text-xs font-extrabold text-bazylia">
+                  OPŁACONE
+                </span>
+              )}
+            </dd>
           </div>
         </dl>
+        <p className="mt-3 text-sm">
+          <span className="font-bold">Płatność:</span>{" "}
+          {PAYMENT_METHOD_LABELS[order.paymentMethod]}
+        </p>
         <ul className="mt-6 space-y-2 border-t border-linia pt-4 text-sm">
           {order.items.map((item) => (
             <li key={item.id} className="flex justify-between gap-3">
@@ -86,14 +98,25 @@ export default async function ConfirmationPage({
           ))}
         </ul>
         <p className="mt-4 text-xs text-tekst-slaby">
-          Płatność przy odbiorze — gotówką lub kartą. Kwota zawiera kaucję
-          zwrotną za opakowania napojów.
+          {order.paymentMethod === "PRZY_ODBIORZE"
+            ? "Płatność przy odbiorze — gotówką lub kartą. "
+            : ""}
+          Kwota zawiera kaucję zwrotną za opakowania napojów.
         </p>
       </div>
 
+      {!order.paidOnline && order.paymentMethod !== "PRZY_ODBIORZE" && (
+        <Link
+          href={`/zamowienie/platnosc/${encodeURIComponent(order.number)}`}
+          className="mt-8 inline-block rounded-full bg-pomidor px-7 py-3 font-bold text-white transition-colors hover:bg-pomidor-hover"
+        >
+          Dokończ płatność online
+        </Link>
+      )}
+
       <Link
         href="/"
-        className="mt-10 inline-block rounded-full bg-pomidor px-7 py-3 font-bold text-white transition-colors hover:bg-pomidor-hover"
+        className="mt-10 block text-sm font-semibold text-tekst-slaby hover:text-tekst"
       >
         Wróć na stronę główną
       </Link>

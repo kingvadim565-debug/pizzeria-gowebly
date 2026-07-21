@@ -98,7 +98,7 @@ function PizzaRow({
         className={imageOnRight ? "md:order-2" : undefined}
         initial={imageFrom}
         whileInView={{ opacity: 1, x: 0, y: 0 }}
-        viewport={{ once: true, amount: 0.25 }}
+        viewport={{ once: false, amount: 0.2 }}
         transition={{ duration: 0.7, ease: EASE_OUT }}
       >
         {pizza.imagePath ? (
@@ -124,7 +124,7 @@ function PizzaRow({
         variants={infoContainer}
         initial="hidden"
         whileInView="show"
-        viewport={{ once: true, amount: 0.25 }}
+        viewport={{ once: false, amount: 0.2 }}
       >
         <motion.div variants={infoChild} className="mb-3 flex items-center gap-3">
           {pizza.no && (

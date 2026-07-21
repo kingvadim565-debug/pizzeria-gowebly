@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { StatusSelect } from "@/components/admin/StatusSelect";
 import { requireAdmin } from "@/lib/admin-guard";
+import { PAYMENT_METHOD_LABELS } from "@/lib/constants";
 import { prisma } from "@/lib/db";
 import { formatGr } from "@/lib/format";
 import { FULFILLMENT_LABELS } from "@/lib/order-status";
@@ -149,6 +150,33 @@ export default async function AdminOrderDetailsPage({
                 <p className="mt-1 text-sm">{order.notes}</p>
               </>
             )}
+          </div>
+
+          <div className="rounded-3xl border border-linia bg-karta p-6">
+            <h2 className="font-display text-xl font-bold">Płatność</h2>
+            <p className="mt-3 font-semibold">
+              {PAYMENT_METHOD_LABELS[order.paymentMethod]}
+            </p>
+            <p className="mt-2">
+              {order.paidOnline ? (
+                <span className="rounded-full bg-bazylia/15 px-3 py-1 text-sm font-bold text-bazylia">
+                  Opłacone online
+                  {order.paidAt &&
+                    ` · ${order.paidAt.toLocaleString("pl-PL", {
+                      dateStyle: "short",
+                      timeStyle: "short",
+                    })}`}
+                </span>
+              ) : order.paymentMethod === "PRZY_ODBIORZE" ? (
+                <span className="rounded-full bg-linia px-3 py-1 text-sm font-bold text-tekst-slaby">
+                  Do zapłaty przy odbiorze
+                </span>
+              ) : (
+                <span className="rounded-full bg-pomidor/15 px-3 py-1 text-sm font-bold text-pomidor">
+                  Oczekuje na płatność online
+                </span>
+              )}
+            </p>
           </div>
         </div>
       </div>

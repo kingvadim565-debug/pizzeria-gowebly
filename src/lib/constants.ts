@@ -17,3 +17,37 @@ export const RESTAURANT = {
   city: "Mogilno",
   paymentsInfo: "Przyjmujemy płatności kartą.",
 } as const;
+
+/** Metody płatności dostępne w checkoutcie. */
+export const PAYMENT_METHODS = [
+  {
+    id: "PRZY_ODBIORZE",
+    label: "Przy odbiorze",
+    desc: "Gotówką lub kartą u kierowcy / na miejscu",
+    online: false,
+  },
+  {
+    id: "BLIK",
+    label: "BLIK",
+    desc: "Zapłać kodem BLIK po złożeniu zamówienia",
+    online: true,
+  },
+  {
+    id: "KARTA_ONLINE",
+    label: "Karta online",
+    desc: "Płatność kartą przez bezpieczną bramkę",
+    online: true,
+  },
+] as const;
+
+export type PaymentMethodId = (typeof PAYMENT_METHODS)[number]["id"];
+export const PAYMENT_METHOD_IDS = PAYMENT_METHODS.map((m) => m.id) as [
+  PaymentMethodId,
+  ...PaymentMethodId[],
+];
+
+export const PAYMENT_METHOD_LABELS: Record<PaymentMethodId, string> = {
+  PRZY_ODBIORZE: "Przy odbiorze",
+  BLIK: "BLIK (online)",
+  KARTA_ONLINE: "Karta online",
+};

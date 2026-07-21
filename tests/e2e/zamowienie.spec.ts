@@ -52,4 +52,34 @@ test.describe("Zamówienie online — happy path", () => {
     ).toBeVisible();
     await expect(page.getByText(/B-\d{8}-\d{3}/)).toBeVisible();
   });
+
+  test("płatność online (BLIK) prowadzi przez bramkę i oznacza opłacone", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await page
+      .getByRole("button", { name: /Dodaj do koszyka/ })
+      .first()
+      .click();
+    const dialog = page.getByRole("dialog", { name: /Margherita/ });
+    await dialog.getByRole("button", { name: /Dodaj do koszyka · / }).click();
+
+    await page.goto("/zamowienie");
+    await page.getByLabel("Imię").fill("Playwright BLIK");
+    await page.getByLabel("Telefon").fill("600 700 800");
+
+    // Wybór metody płatności: BLIK
+    await page.getByText("BLIK", { exact: true }).click();
+    await page.getByRole("checkbox", { name: /Wyrażam zgodę/ }).check();
+    await page.getByRole("button", { name: /Zamawiam i płacę online/ }).click();
+
+    // Symulowana bramka płatności
+    await expect(page).toHaveURL(/\/zamowienie\/platnosc\/B-/);
+    await expect(page.getByText("TRYB TESTOWY")).toBeVisible();
+    await page.getByRole("button", { name: /Potwierdzam w aplikacji/ }).click();
+
+    // Potwierdzenie z oznaczeniem opłacenia
+    await expect(page).toHaveURL(/\/zamowienie\/potwierdzenie\/B-/);
+    await expect(page.getByText("OPŁACONE")).toBeVisible();
+  });
 });

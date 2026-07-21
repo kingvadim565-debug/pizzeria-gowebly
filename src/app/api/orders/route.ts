@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { createOrder } from "@/lib/orders";
-import { activePaymentProvider } from "@/lib/payments/cash-on-delivery";
+import { initPayment } from "@/lib/payments";
 import { PricingError } from "@/lib/pricing";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { getSettings, ordersOpen } from "@/lib/settings";
@@ -79,12 +79,15 @@ export async function POST(request: Request) {
 
   try {
     const order = await createOrder(parsed.data);
-    await activePaymentProvider.createPayment({
+    const payment = await initPayment(parsed.data.paymentMethod, {
       id: order.id,
       number: order.number,
       totalGr: order.totalGr,
     });
-    return NextResponse.json({ number: order.number }, { status: 201 });
+    return NextResponse.json(
+      { number: order.number, redirectUrl: payment.redirectUrl },
+      { status: 201 },
+    );
   } catch (error) {
     if (error instanceof PricingError) {
       return NextResponse.json({ error: error.message }, { status: 422 });

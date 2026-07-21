@@ -38,6 +38,7 @@ export async function createOrder(input: OrderInput) {
           phone: input.customer.phone,
           email: input.customer.email ?? null,
           notes: input.notes ?? null,
+          paymentMethod: input.paymentMethod,
           itemsGr: pricing.itemsGr,
           depositGr: pricing.depositGr,
           totalGr: pricing.totalGr,

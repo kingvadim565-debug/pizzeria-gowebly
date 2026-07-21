@@ -2,6 +2,7 @@ import Link from "next/link";
 import { AutoRefresh } from "@/components/admin/AutoRefresh";
 import { StatusSelect } from "@/components/admin/StatusSelect";
 import { requireAdmin } from "@/lib/admin-guard";
+import { PAYMENT_METHOD_LABELS } from "@/lib/constants";
 import { prisma } from "@/lib/db";
 import { formatGr } from "@/lib/format";
 import { FULFILLMENT_LABELS, ORDER_STATUS_LABELS } from "@/lib/order-status";
@@ -114,6 +115,7 @@ export default async function AdminOrdersPage({
                 <th className="px-4 py-3 font-bold">Realizacja</th>
                 <th className="px-4 py-3 font-bold">Pozycje</th>
                 <th className="px-4 py-3 font-bold">Kwota</th>
+                <th className="px-4 py-3 font-bold">Płatność</th>
                 <th className="px-4 py-3 font-bold">Status</th>
               </tr>
             </thead>
@@ -147,6 +149,18 @@ export default async function AdminOrdersPage({
                   <td className="px-4 py-3">{order._count.items}</td>
                   <td className="px-4 py-3 font-bold whitespace-nowrap">
                     {formatGr(order.totalGr)}
+                  </td>
+                  <td className="px-4 py-3 whitespace-nowrap">
+                    <span className="block">
+                      {PAYMENT_METHOD_LABELS[order.paymentMethod]}
+                    </span>
+                    {order.paymentMethod !== "PRZY_ODBIORZE" && (
+                      <span
+                        className={`text-xs font-bold ${order.paidOnline ? "text-bazylia" : "text-pomidor"}`}
+                      >
+                        {order.paidOnline ? "opłacone" : "nieopłacone"}
+                      </span>
+                    )}
                   </td>
                   <td className="px-4 py-3">
                     <StatusSelect orderId={order.id} status={order.status} />

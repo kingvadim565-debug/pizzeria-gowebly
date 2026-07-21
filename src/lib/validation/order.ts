@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { BASE_SAUCES } from "@/lib/constants";
+import { BASE_SAUCES, PAYMENT_METHOD_IDS } from "@/lib/constants";
 
 /** Polski numer telefonu: 9 cyfr, opcjonalny prefiks +48, spacje/myślniki dozwolone. */
 export const polishPhone = z
@@ -32,6 +32,7 @@ export const orderLineSchema = z.object({
 export const orderInputSchema = z
   .object({
     fulfillment: z.enum(["ODBIOR", "DOSTAWA"]),
+    paymentMethod: z.enum(PAYMENT_METHOD_IDS),
     address: z
       .object({
         street: z.string().trim().min(2, "Podaj ulicę.").max(100),
