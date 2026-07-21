@@ -9,15 +9,17 @@ const HERO_CHIPS = [
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden">
+    <section className="relative overflow-hidden lg:min-h-[42rem] xl:min-h-[48rem]">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-40 right-[-10%] h-[28rem] w-[28rem] rounded-full bg-ser/15 blur-3xl"
       />
-      {/* Rotator pizzy wjeżdżający zza prawej krawędzi — balans na szerokich ekranach */}
+      {/* Rotator pizzy wjeżdżający zza prawej krawędzi — balans na szerokich ekranach.
+          Sekcja jest wyższa od koła, więc overflow-hidden (chroni przed poziomym
+          scrollem) nie ucina go w prostą linię. */}
       <div
         aria-hidden="true"
-        className="anim-fade-up pointer-events-none absolute top-1/2 -right-52 hidden -translate-y-1/2 lg:block xl:-right-36"
+        className="anim-fade-up pointer-events-none absolute top-[54%] -right-52 hidden -translate-y-1/2 lg:block xl:-right-36"
         style={{ animationDelay: "350ms" }}
       >
         <HeroPizza />
