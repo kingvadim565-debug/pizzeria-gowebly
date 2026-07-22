@@ -125,8 +125,12 @@ function PizzaRow({
         initial="hidden"
         whileInView="show"
         viewport={{ once: false, amount: 0.2 }}
+        className="text-center md:text-left"
       >
-        <motion.div variants={infoChild} className="mb-3 flex items-center gap-3">
+        <motion.div
+          variants={infoChild}
+          className="mb-3 flex items-center justify-center gap-3 md:justify-start"
+        >
           {pizza.no && (
             <span className="font-display text-lg font-bold text-brzeg">
               NR {pizza.no}
