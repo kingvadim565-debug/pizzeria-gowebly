@@ -1,6 +1,6 @@
 // Schemat bazy pizzerii „Barney”.
-// Dev: SQLite. Produkcja: PostgreSQL — zmień `provider` na "postgresql"
-// i ustaw DATABASE_URL (szczegóły w README).
+// Produkcja i dev: PostgreSQL (Neon). Adapter wybierany automatycznie
+// po formacie DATABASE_URL w src/lib/db.ts (szczegóły w README).
 
 generator client {
   provider = "prisma-client"
@@ -8,7 +8,7 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
 }
 
 // ---------------------------------------------------------------------------
