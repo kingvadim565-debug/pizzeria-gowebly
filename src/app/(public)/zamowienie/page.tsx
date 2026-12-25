@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CheckoutForm } from "@/components/checkout/CheckoutForm";
+import { DEMO } from "@/lib/constants";
 import { getSettings, ordersOpen } from "@/lib/settings";
 
 export const metadata: Metadata = {
@@ -15,7 +16,9 @@ export default async function CheckoutPage() {
         Zamówienie
       </h1>
       <p className="mt-3 mb-10 text-tekst-slaby">
-        Przyjmujemy płatności kartą — zapłacisz przy odbiorze albo dostawie.
+        {DEMO
+          ? "To strona pokazowa: zamówienie jest próbne i nikt go nie zrealizuje. Twoich danych nie zapisujemy."
+          : "Przyjmujemy płatności kartą — zapłacisz przy odbiorze albo dostawie."}
       </p>
       {ordersOpen(settings) ? (
         <CheckoutForm />

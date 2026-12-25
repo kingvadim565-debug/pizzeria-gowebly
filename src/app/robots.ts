@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+import { DEMO, SITE_URL } from "@/lib/constants";
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -11,6 +10,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/admin", "/zamowienie", "/api"],
       },
     ],
-    sitemap: `${siteUrl}/sitemap.xml`,
+    sitemap: DEMO ? undefined : `${SITE_URL}/sitemap.xml`,
   };
 }

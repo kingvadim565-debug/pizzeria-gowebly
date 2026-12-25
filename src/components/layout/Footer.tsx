@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { RESTAURANT } from "@/lib/constants";
+import { DEMO, RESTAURANT } from "@/lib/constants";
 import type { SiteSettings } from "@/lib/settings";
 
 const MAP_EMBED_SRC =
-  "https://www.google.com/maps?q=Pizzeria%20Barney%2C%2022%20Stycznia%2C%2088-300%20Mogilno&output=embed";
+  "https://www.google.com/maps?q=22%20Stycznia%2C%2088-300%20Mogilno&output=embed";
 const MAP_DIRECTIONS_URL =
-  "https://www.google.com/maps/dir/?api=1&destination=Pizzeria+Barney,+22+Stycznia,+88-300+Mogilno";
+  "https://www.google.com/maps/dir/?api=1&destination=22+Stycznia,+88-300+Mogilno";
 
 export function Footer({ settings }: { settings: SiteSettings }) {
   return (
@@ -101,6 +101,17 @@ export function Footer({ settings }: { settings: SiteSettings }) {
           <p>
             © {new Date().getFullYear()} {RESTAURANT.name}, {RESTAURANT.city}
           </p>
+          {DEMO && (
+            <p>
+              Strona pokazowa, projekt:{" "}
+              <a
+                href="https://www.gowebly.pl/"
+                className="font-semibold hover:text-tekst"
+              >
+                GoWebly
+              </a>
+            </p>
+          )}
           <Link
             href="/polityka-prywatnosci"
             className="font-semibold hover:text-tekst"

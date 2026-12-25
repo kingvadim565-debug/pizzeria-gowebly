@@ -1,4 +1,4 @@
-import { RESTAURANT } from "@/lib/constants";
+import { DEMO, RESTAURANT, SITE_URL } from "@/lib/constants";
 import type { SiteSettings } from "@/lib/settings";
 
 /**
@@ -9,6 +9,9 @@ import type { SiteSettings } from "@/lib/settings";
  * dokumentacji Next.js dla JSON-LD.
  */
 export function RestaurantJsonLd({ settings }: { settings: SiteSettings }) {
+  // Lokal pokazowy nie istnieje, więc nie zgłaszamy go wyszukiwarkom.
+  if (DEMO) return null;
+
   const data = {
     "@context": "https://schema.org",
     "@type": "Restaurant",
@@ -24,7 +27,7 @@ export function RestaurantJsonLd({ settings }: { settings: SiteSettings }) {
       addressCountry: "PL",
     },
     openingHours: settings.hours,
-    url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+    url: SITE_URL,
   };
 
   return (

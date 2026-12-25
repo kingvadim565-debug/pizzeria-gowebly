@@ -149,10 +149,11 @@ fotografie własnych wypieków**: wrzuć pliki JPG nazwane slugiem pizzy
 
 ## Do uzupełnienia przez właściciela
 
-- `[UZUPEŁNIJ_TELEFON]` — panel → Ustawienia → Telefon
-- `[UZUPEŁNIJ_GODZINY]` — panel → Ustawienia → Godziny otwarcia
-- polityka prywatności (`src/app/(public)/polityka-prywatnosci/page.tsx`):
-  `[UZUPEŁNIJ_DANE_ADMINISTRATORA]`, `[UZUPEŁNIJ_EMAIL]`
+- `DEMO = false` w `src/lib/constants.ts` — wyłącza tryb pokazowy (ukrycie przed
+  Google, zamówienia próbne bez danych osób) — i `SITE_URL` z adresem lokalu
+- telefon i godziny otwarcia: panel → Ustawienia
+- polityka prywatności z danymi firmy (`src/app/(public)/polityka-prywatnosci/page.tsx`;
+  wersja dla działającego lokalu jest w historii gita)
 - opcjonalnie numer budynku przy ul. 22 Stycznia (`src/lib/constants.ts`)
 - `NEXT_PUBLIC_SITE_URL` w `.env` przy wdrożeniu (metadane, sitemap)
 - zdjęcia własnych wypieków (sekcja „Zdjęcia” powyżej)

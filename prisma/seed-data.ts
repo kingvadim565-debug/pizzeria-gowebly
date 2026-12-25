@@ -477,8 +477,8 @@ export const NAPOJE = {
 };
 
 export const DEFAULT_SETTINGS = {
-  phone: "[UZUPEŁNIJ_TELEFON]",
-  hours: "[UZUPEŁNIJ_GODZINY]",
+  phone: "000 000 000",
+  hours: "Codziennie 12:00–22:00",
   homeMessage: null,
   onlineOrdersEnabled: true,
   isClosed: false,

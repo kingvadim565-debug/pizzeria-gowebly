@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { PAYMENT_METHOD_LABELS } from "@/lib/constants";
+import { DEMO, PAYMENT_METHOD_LABELS } from "@/lib/constants";
 import { prisma } from "@/lib/db";
 import { formatGr } from "@/lib/format";
 import { FULFILLMENT_LABELS, ORDER_STATUS_LABELS } from "@/lib/order-status";
@@ -40,7 +40,10 @@ export default async function ConfirmationPage({
         <span className="font-bold whitespace-nowrap text-tekst">
           {order.number}
         </span>
-        . Zadzwonimy, jeśli będziemy mieli pytania.
+        .{" "}
+        {DEMO
+          ? "Jest próbne, więc nikt go nie zrealizuje."
+          : "Zadzwonimy, jeśli będziemy mieli pytania."}
       </p>
 
       <div className="mt-10 rounded-3xl border border-linia bg-karta p-6 text-left">

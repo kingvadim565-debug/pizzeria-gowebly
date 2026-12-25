@@ -1,3 +1,16 @@
+/**
+ * Strona pokazowa: ukryta przed Google, zamówienia są próbne i zapisują się bez
+ * danych osoby. Dla prawdziwego lokalu ustaw `false` i jego adres w SITE_URL.
+ */
+export const DEMO = true;
+
+// Adres skopiowany z .env.example (localhost) nie może trafić na żywą stronę.
+const envUrl = process.env.NEXT_PUBLIC_SITE_URL;
+export const SITE_URL =
+  envUrl && !envUrl.includes("localhost")
+    ? envUrl
+    : "https://pizzeria.gowebly.pl";
+
 /** Sos na spód pizzy — w cenie, do wyboru w konfiguratorze. */
 export const BASE_SAUCES = ["pomidorowy", "czosnkowy", "chilli"] as const;
 export type BaseSauce = (typeof BASE_SAUCES)[number];

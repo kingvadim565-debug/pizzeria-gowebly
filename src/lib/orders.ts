@@ -1,3 +1,4 @@
+import { DEMO, RESTAURANT } from "@/lib/constants";
 import { prisma } from "@/lib/db";
 import { priceOrder } from "@/lib/pricing";
 import type { OrderInput } from "@/lib/validation/order";
@@ -18,8 +19,23 @@ async function nextOrderNumber(now: Date): Promise<string> {
   return `${todayNumberPrefix(now)}-${String(todayCount + 1).padStart(3, "0")}`;
 }
 
+/** Zamówienie próbne: zostają produkty, znikają dane osoby. */
+function withoutPersonalData(input: OrderInput): OrderInput {
+  return {
+    ...input,
+    customer: { name: "Klient próbny", phone: "000000000" },
+    address: input.address && {
+      street: "ul. Próbna",
+      houseNo: "1",
+      city: RESTAURANT.city,
+    },
+    notes: undefined,
+  };
+}
+
 /** Tworzy zamówienie z wyceną liczoną na serwerze. Zwraca rekord zamówienia. */
-export async function createOrder(input: OrderInput) {
+export async function createOrder(order: OrderInput) {
+  const input = DEMO ? withoutPersonalData(order) : order;
   const pricing = await priceOrder(input.lines);
 
   // Numer nadawany z licznika dziennego; przy kolizji (równoległe zamówienia)
