@@ -1,47 +1,50 @@
 import { Hero } from "@/components/home/Hero";
-import { OrderOnlineCTA } from "@/components/home/OrderOnlineCTA";
 import { RestaurantJsonLd } from "@/components/home/RestaurantJsonLd";
-import { ExtrasSection } from "@/components/menu/ExtrasSection";
-import { NapojeSection } from "@/components/menu/NapojeSection";
-import { PierogiSection } from "@/components/menu/PierogiSection";
-import { PizzaMenuSection } from "@/components/menu/PizzaMenuSection";
-import { PrzystawkiSection } from "@/components/menu/PrzystawkiSection";
+import { MenuSection } from "@/components/menu/MenuSection";
 import { getMenu } from "@/lib/menu";
+import { toExtraDTO, toPizzaDTO, toSauceDTO } from "@/lib/menu-dto";
+import { photoSlug } from "@/lib/pizza-photo";
 import { getSettings } from "@/lib/settings";
+
+/** Kawałki na zdjęciu osemka.webp, od góry zgodnie z zegarem. */
+const SLICES = [
+  "margherita",
+  "morska",
+  "meksykanska",
+  "gorgonzola",
+  "hawajska",
+  "buffalo",
+  "wegetarianska",
+  "sezonowa-z-frytkami",
+];
 
 export default async function HomePage() {
   const [menu, settings] = await Promise.all([getMenu(), getSettings()]);
 
-  const pizzaCategories = menu.categories.filter((c) => c.type === "PIZZA");
-  const pierogi = menu.categories.find((c) => c.type === "PIEROGI");
-  const przystawki = menu.categories.find((c) => c.type === "PRZYSTAWKA");
-  const napoje = menu.categories.find((c) => c.type === "NAPOJ");
+  const pizzas = menu.categories
+    .filter((category) => category.type === "PIZZA")
+    .flatMap((category) => category.items);
+  const slices = SLICES.map((slug) => {
+    const pizza = pizzas.find((item) => photoSlug(item.imagePath) === slug);
+    return pizza ? toPizzaDTO(pizza) : null;
+  });
 
   return (
     <>
       <RestaurantJsonLd settings={settings} />
       {settings.homeMessage && (
-        <div className="border-b border-linia/70 bg-ser/25">
-          <p className="mx-auto max-w-6xl px-4 py-3 text-center font-semibold sm:px-6">
-            {settings.homeMessage}
-          </p>
-        </div>
+        <p className="bg-ser/30 px-4 py-3 text-center font-semibold">
+          {settings.homeMessage}
+        </p>
       )}
-      <Hero />
-      <PizzaMenuSection
-        categories={pizzaCategories}
-        extras={menu.extras}
-        sauces={menu.sauces}
+      <Hero
+        slices={slices}
+        total={pizzas.length}
+        extras={menu.extras.map(toExtraDTO)}
+        sauces={menu.sauces.map(toSauceDTO)}
+        settings={settings}
       />
-      <ExtrasSection
-        extras={menu.extras}
-        sauces={menu.sauces}
-        sizes={menu.sizes}
-      />
-      {pierogi && <PierogiSection category={pierogi} />}
-      {przystawki && <PrzystawkiSection category={przystawki} />}
-      {napoje && <NapojeSection category={napoje} />}
-      <OrderOnlineCTA settings={settings} />
+      <MenuSection menu={menu} settings={settings} />
     </>
   );
 }

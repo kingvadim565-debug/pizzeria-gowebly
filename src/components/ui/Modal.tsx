@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { motion, useReducedMotion } from "motion/react";
+import { useDialog } from "@/lib/use-dialog";
 
 export function Modal({
   title,
@@ -17,22 +18,7 @@ export function Modal({
   const dialogRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
 
-  useEffect(() => {
-    const previouslyFocused = document.activeElement as HTMLElement | null;
-    dialogRef.current?.focus();
-    document.body.style.overflow = "hidden";
-
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKeyDown);
-
-    return () => {
-      window.removeEventListener("keydown", onKeyDown);
-      document.body.style.overflow = "";
-      previouslyFocused?.focus();
-    };
-  }, [onClose]);
+  useDialog(dialogRef, true, onClose);
 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-4">
@@ -63,7 +49,7 @@ export function Modal({
             type="button"
             onClick={onClose}
             aria-label="Zamknij okno"
-            className="rounded-full p-2 transition-colors hover:bg-linia/60"
+            className="-mr-2 grid size-11 shrink-0 place-items-center rounded-full transition-colors duration-200 hover:bg-linia/60"
           >
             <svg
               aria-hidden="true"

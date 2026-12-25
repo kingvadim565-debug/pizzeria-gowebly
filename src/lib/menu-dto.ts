@@ -13,6 +13,8 @@ export type VariantDTO = {
   sizeId: string | null;
   /** np. „Średnia · 30 cm” lub „6 szt.”; pusty dla pozycji jednowariantowych */
   label: string;
+  /** średnica pizzy; null dla pozycji bez rozmiaru */
+  cm: number | null;
   priceGr: number;
 };
 
@@ -92,6 +94,7 @@ export function toPizzaDTO(item: MenuItemWithVariants): PizzaDTO {
       id: v.id,
       sizeId: v.sizeId,
       label: variantLabel(v),
+      cm: v.size?.cm ?? null,
       priceGr: v.priceGr,
     })),
   };
@@ -113,6 +116,7 @@ export function toSimpleItemDTO(
       id: v.id,
       sizeId: v.sizeId,
       label: variantLabel(v),
+      cm: v.size?.cm ?? null,
       priceGr: v.priceGr,
     })),
     cutleryOption: !isDrink,

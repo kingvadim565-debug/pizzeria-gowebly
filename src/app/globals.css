@@ -75,7 +75,43 @@ body {
   }
 }
 
+/* Pizza z kawałków: każdy wjeżdża na talerz ze swojej strony */
+@keyframes slice-in {
+  from {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) rotate(-28deg);
+  }
+}
+
+.anim-slice {
+  animation: slice-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Zmiana zakładki w menu */
+.anim-panel {
+  animation: fade-up 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-slice,
+  .anim-panel {
+    animation: none;
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 :focus-visible {
   outline: 2px solid var(--pomidor);
   outline-offset: 2px;
+}
+
+/* Okno dostaje fokus od razu po otwarciu, więc ramka dookoła nic nie mówi */
+[role="dialog"]:focus-visible {
+  outline: none;
 }

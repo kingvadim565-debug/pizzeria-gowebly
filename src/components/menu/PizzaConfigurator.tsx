@@ -1,6 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import { useMemo, useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import { Modal } from "@/components/ui/Modal";
 import { QtyStepper } from "@/components/ui/QtyStepper";
 import {
@@ -12,21 +14,29 @@ import {
 import { useCartStore } from "@/lib/cart/store";
 import { formatGr } from "@/lib/format";
 import type { ExtraDTO, PizzaDTO, SauceDTO } from "@/lib/menu-dto";
+import { roundPhoto } from "@/lib/pizza-photo";
 
 export function PizzaConfigurator({
   pizza,
+  initialVariantId,
   extras,
   sauces,
   onClose,
 }: {
   pizza: PizzaDTO;
+  /** rozmiar wybrany już na talerzu; bez niego zaczynamy od najmniejszego */
+  initialVariantId?: string;
   extras: ExtraDTO[];
   sauces: SauceDTO[];
   onClose: () => void;
 }) {
   const addLine = useCartStore((s) => s.addLine);
 
-  const [variantId, setVariantId] = useState(pizza.variants[0]?.id ?? "");
+  const reduceMotion = useReducedMotion();
+
+  const [variantId, setVariantId] = useState(
+    initialVariantId ?? pizza.variants[0]?.id ?? "",
+  );
   const [baseSauce, setBaseSauce] = useState<BaseSauce>(DEFAULT_BASE_SAUCE);
   const [extraIds, setExtraIds] = useState<Set<string>>(new Set());
   const [sauceQty, setSauceQty] = useState<Record<string, number>>({});
@@ -35,6 +45,11 @@ export function PizzaConfigurator({
 
   const variant = pizza.variants.find((v) => v.id === variantId);
   const sizeId = variant?.sizeId ?? null;
+
+  // Zdjęcie rośnie razem z wybranym rozmiarem, w skali do największej pizzy
+  const photo = roundPhoto(pizza.imagePath);
+  const largest = Math.max(...pizza.variants.map((v) => v.cm ?? 0));
+  const scale = variant?.cm && largest ? variant.cm / largest : 1;
 
   const availableExtraPrice = (extra: ExtraDTO): number | null =>
     sizeId !== null && sizeId in extra.pricesBySize
@@ -135,18 +150,46 @@ export function PizzaConfigurator({
             disabled={!variant}
             className="flex-1 rounded-full bg-pomidor px-5 py-3 font-bold text-white transition-colors hover:bg-pomidor-hover disabled:opacity-40"
           >
-            Dodaj do koszyka · {formatGr(totals.totalGr)}
+            Dodaj <span className="max-sm:sr-only">do koszyka</span> ·{" "}
+            {formatGr(totals.totalGr)}
           </button>
         </div>
       }
     >
+      {photo && (
+        <div
+          aria-hidden="true"
+          className="relative mx-auto mb-5 size-44 rounded-full border border-dashed border-brzeg"
+        >
+          <motion.div
+            className="absolute inset-1 overflow-hidden rounded-full"
+            initial={false}
+            animate={{ scale }}
+            transition={
+              reduceMotion
+                ? { duration: 0 }
+                : { type: "spring", stiffness: 260, damping: 20 }
+            }
+          >
+            <Image
+              src={photo}
+              alt=""
+              width={352}
+              height={352}
+              sizes="176px"
+              className="size-full object-cover"
+            />
+          </motion.div>
+        </div>
+      )}
+
       <fieldset className={groupClass}>
         <legend className={legendClass}>Rozmiar</legend>
         <div className="grid grid-cols-2 gap-2">
           {pizza.variants.map((v) => (
             <label
               key={v.id}
-              className={`flex cursor-pointer items-center justify-between gap-2 rounded-2xl border px-4 py-3 transition-colors ${
+              className={`flex cursor-pointer items-center justify-between gap-2 rounded-2xl border px-4 py-3 transition-colors has-focus-visible:outline-2 has-focus-visible:outline-pomidor ${
                 v.id === variantId
                   ? "border-pomidor bg-pomidor/5"
                   : "border-linia bg-karta hover:border-brzeg"
@@ -179,7 +222,7 @@ export function PizzaConfigurator({
           {BASE_SAUCES.map((sauce) => (
             <label
               key={sauce}
-              className={`cursor-pointer rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${
+              className={`inline-flex min-h-11 cursor-pointer items-center rounded-full border px-4 text-sm font-semibold transition-colors has-focus-visible:outline-2 has-focus-visible:outline-pomidor ${
                 baseSauce === sauce
                   ? "border-bazylia bg-bazylia/10 text-bazylia"
                   : "border-linia hover:border-brzeg"

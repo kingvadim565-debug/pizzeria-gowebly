@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("Strona główna", () => {
-  test("renderuje wszystkie sekcje bez błędów konsoli", async ({ page }) => {
+  test("renderuje menu i kontakt bez błędów konsoli", async ({ page }) => {
     const consoleErrors: string[] = [];
     page.on("console", (message) => {
       if (message.type() === "error") consoleErrors.push(message.text());
@@ -11,37 +11,72 @@ test.describe("Strona główna", () => {
 
     await expect(page).toHaveTitle(/Pizzeria Barney/);
     await expect(
-      page.getByRole("heading", { name: "Nasze pizze" }),
+      page.getByRole("heading", { name: "Którą dziś kroimy?" }),
     ).toBeVisible();
     await expect(
-      page.getByRole("heading", { name: "Dodatki i sosy" }),
+      page.getByRole("heading", { name: "Menu", exact: true }),
     ).toBeVisible();
-    await expect(
-      page.getByRole("heading", { name: "Pierogi z pieca" }),
-    ).toBeVisible();
-    await expect(
-      page.getByRole("heading", { name: "Małe co nieco przed pizzą" }),
-    ).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Napoje" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Kontakt" })).toBeVisible();
 
     expect(consoleErrors).toEqual([]);
   });
 
-  test("brak poziomego scrolla na mobile (375 px)", async ({ page }) => {
-    await page.setViewportSize({ width: 375, height: 812 });
-    await page.goto("/");
-    const overflow = await page.evaluate(
-      () => document.documentElement.scrollWidth > window.innerWidth,
-    );
-    expect(overflow).toBe(false);
+  test("brak poziomego scrolla na telefonie, tablecie i komputerze", async ({
+    page,
+  }) => {
+    for (const width of [320, 375, 768, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 812 });
+      await page.goto("/");
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth > window.innerWidth,
+      );
+      expect(overflow, `${width} px`).toBe(false);
+    }
   });
 
-  test("pełne menu: 30 pizz z cenami", async ({ page }) => {
+  test("pełne menu w zakładkach: 30 pizz z cenami", async ({ page }) => {
     await page.goto("/");
-    const rows = page.locator("#menu article");
-    await expect(rows).toHaveCount(30);
-    await expect(page.getByText("Supreme")).toBeVisible();
-    await expect(page.getByText("Sezonowa: Ze szparagami")).toBeVisible();
+    await expect(page.locator("#menu article")).toHaveCount(30);
+    await expect(page.getByRole("heading", { name: /Supreme/ })).toBeVisible();
+
+    await page.getByRole("tab", { name: "Sezonowe" }).click();
+    await expect(
+      page.getByRole("heading", { name: /Ze szparagami/ }),
+    ).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Supreme/ })).toBeHidden();
+
+    for (const [tab, item] of [
+      ["Cienkie ciasto", "Rimini"],
+      ["Pierogi", "Ruskie"],
+      ["Przystawki", "Frytki 250 g"],
+      ["Napoje", "Coca-Cola 1,0 l"],
+    ]) {
+      await page.getByRole("tab", { name: tab }).click();
+      await expect(page.getByRole("heading", { name: item })).toBeVisible();
+    }
+
+    await page.getByRole("tab", { name: "Dodatki i sosy" }).click();
+    await expect(
+      page.getByRole("rowheader", { name: "Dodatkowy ser" }),
+    ).toBeVisible();
+  });
+
+  test("odnośnik z adresu otwiera właściwą zakładkę", async ({ page }) => {
+    await page.goto("/#napoje");
+    await expect(page.getByRole("tab", { name: "Napoje" })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
+  });
+
+  test("kawałek na pierwszym ekranie zmienia pizzę na karcie", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const hero = page.getByRole("region", { name: "Którą dziś kroimy?" });
+    await hero.getByRole("button", { name: "Następny kawałek" }).click();
+    await expect(
+      hero.getByRole("button", { name: "Dodaj do koszyka: Morska" }),
+    ).toBeVisible();
   });
 });

@@ -24,11 +24,11 @@ export function QtyStepper({
         aria-label={`Zmniejsz: ${label}`}
         disabled={value <= min}
         onClick={() => onChange(Math.max(min, value - 1))}
-        className="px-3 py-1.5 font-bold text-tekst transition-colors hover:bg-linia/60 disabled:opacity-30"
+        className="grid size-11 place-items-center rounded-full text-lg font-bold text-tekst transition-colors duration-200 hover:bg-linia/60 disabled:opacity-30"
       >
         −
       </button>
-      <span aria-live="polite" className="min-w-7 text-center text-sm font-bold">
+      <span aria-live="polite" className="min-w-7 text-center font-bold tabular-nums">
         {value}
       </span>
       <button
@@ -36,7 +36,7 @@ export function QtyStepper({
         aria-label={`Zwiększ: ${label}`}
         disabled={value >= max}
         onClick={() => onChange(Math.min(max, value + 1))}
-        className="px-3 py-1.5 font-bold text-tekst transition-colors hover:bg-linia/60 disabled:opacity-30"
+        className="grid size-11 place-items-center rounded-full text-lg font-bold text-tekst transition-colors duration-200 hover:bg-linia/60 disabled:opacity-30"
       >
         +
       </button>

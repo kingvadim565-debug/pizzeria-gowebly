@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { SimpleItemConfigurator } from "@/components/cart/SimpleItemConfigurator";
+import { PlusIcon } from "@/components/ui/PlusIcon";
 import { useCartStore } from "@/lib/cart/store";
 import type { SimpleItemDTO } from "@/lib/menu-dto";
 
@@ -42,9 +43,9 @@ export function AddSimpleItemButton({ item }: { item: SimpleItemDTO }) {
         type="button"
         onClick={handleClick}
         aria-label={`Dodaj do koszyka: ${item.name}`}
-        className="rounded-full border border-pomidor px-4 py-2 text-sm font-bold text-pomidor transition-colors hover:bg-pomidor hover:text-white"
+        className="grid size-11 shrink-0 place-items-center rounded-full bg-pomidor text-white transition-[background-color,transform] duration-200 hover:bg-pomidor-hover active:scale-95"
       >
-        Dodaj
+        <PlusIcon />
       </button>
       {configuring && (
         <SimpleItemConfigurator

@@ -6,14 +6,10 @@ test.describe("Zamówienie online — happy path", () => {
   }) => {
     await page.goto("/");
 
-    // Sekcja menu z animowanym zygzakiem
-    await expect(
-      page.getByRole("heading", { name: "Nasze pizze" }),
-    ).toBeVisible();
-
-    // Otwórz konfigurator pierwszej pizzy
+    // Otwórz konfigurator pierwszej pizzy z menu
     await page
-      .getByRole("button", { name: /Dodaj do koszyka/ })
+      .locator("#menu")
+      .getByRole("button", { name: "Dodaj do koszyka: Margherita" })
       .first()
       .click();
     const dialog = page.getByRole("dialog", { name: /Margherita/ });
@@ -58,7 +54,8 @@ test.describe("Zamówienie online — happy path", () => {
   }) => {
     await page.goto("/");
     await page
-      .getByRole("button", { name: /Dodaj do koszyka/ })
+      .locator("#menu")
+      .getByRole("button", { name: "Dodaj do koszyka: Margherita" })
       .first()
       .click();
     const dialog = page.getByRole("dialog", { name: /Margherita/ });

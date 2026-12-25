@@ -94,6 +94,16 @@ export const useCartStore = create<CartState>()(
   ),
 );
 
+/** Suma do zapłaty razem z kaucją za opakowania. */
+export function useCartTotalGr(): number {
+  return useCartStore((state) =>
+    state.lines.reduce(
+      (sum, line) => sum + lineTotalGr(line) + lineDepositGr(line),
+      0,
+    ),
+  );
+}
+
 export function useCartCount(): number {
   return useCartStore((state) =>
     state.lines.reduce((sum, line) => sum + line.qty, 0),

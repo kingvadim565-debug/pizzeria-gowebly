@@ -1,81 +1,73 @@
 import Link from "next/link";
 import { HeroPizza } from "@/components/home/HeroPizza";
+import { RESTAURANT } from "@/lib/constants";
+import { pizzaCount } from "@/lib/format";
+import type { ExtraDTO, PizzaDTO, SauceDTO } from "@/lib/menu-dto";
+import type { SiteSettings } from "@/lib/settings";
 
-const HERO_CHIPS = [
-  "Gruby albo cienki spód",
-  "Pierogi z pieca",
-  "Przyjmujemy płatności kartą",
-];
-
-export function Hero() {
+export function Hero({
+  slices,
+  total,
+  extras,
+  sauces,
+  settings,
+}: {
+  /** osiem pizz w kolejności kawałków ze zdjęcia osemka.webp */
+  slices: (PizzaDTO | null)[];
+  total: number;
+  extras: ExtraDTO[];
+  sauces: SauceDTO[];
+  settings: SiteSettings;
+}) {
   return (
-    <section className="relative overflow-hidden lg:min-h-[40rem] xl:min-h-[44rem]">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-40 right-[-10%] h-[28rem] w-[28rem] rounded-full bg-ser/15 blur-3xl"
-      />
-      {/* Rotator pizzy wjeżdżający zza prawej krawędzi — balans na szerokich ekranach.
-          Sekcja jest wyższa od koła, więc overflow-hidden (chroni przed poziomym
-          scrollem) nie ucina go w prostą linię. */}
-      <div
-        aria-hidden="true"
-        className="anim-fade-up pointer-events-none absolute top-1/2 -right-52 hidden -translate-y-1/2 lg:block xl:-right-36"
-        style={{ animationDelay: "350ms" }}
-      >
-        <HeroPizza />
-      </div>
-      <div className="mx-auto max-w-6xl px-4 pt-12 pb-14 text-center sm:px-6 sm:pt-16 sm:pb-16 lg:pr-[21rem] lg:text-left xl:pr-[24rem]">
-        <p
-          className="anim-fade-up mb-4 text-sm font-bold tracking-[0.2em] text-bazylia uppercase"
-          style={{ animationDelay: "0ms" }}
-        >
-          Pizzeria w Mogilnie
-        </p>
-        <h1
-          className="font-display anim-fade-up mx-auto max-w-3xl text-5xl leading-[1.05] font-bold tracking-tight sm:text-7xl lg:mx-0"
-          style={{ animationDelay: "90ms" }}
-        >
-          Pizza prosto z&nbsp;pieca,{" "}
-          <span className="text-pomidor">jak ma być.</span>
-        </h1>
-        <p
-          className="anim-fade-up mx-auto mt-6 max-w-xl text-lg text-tekst-slaby lg:mx-0"
-          style={{ animationDelay: "180ms" }}
-        >
-          Dwadzieścia sześć pizz na grubym i cienkim cieście, pierogi
-          z&nbsp;pieca i małe co nieco na początek. Zamów online — odbierzesz
-          osobiście albo dowieziemy pod drzwi.
-        </p>
-        <div
-          className="anim-fade-up mt-9 flex flex-wrap items-center justify-center gap-3 lg:justify-start"
-          style={{ animationDelay: "270ms" }}
-        >
-          <Link
-            href="/#menu"
-            className="rounded-full bg-pomidor px-7 py-3.5 font-bold text-white shadow-lg shadow-pomidor/25 transition-[background-color,transform] hover:scale-[1.02] hover:bg-pomidor-hover"
+    <section
+      aria-labelledby="hero-naglowek"
+      className="relative overflow-hidden"
+    >
+      <div className="mx-auto grid max-w-7xl items-center gap-x-10 gap-y-7 px-4 pt-9 pb-14 sm:px-6 lg:min-h-[min(calc(100svh-4rem),54rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.12fr)] lg:pt-6 lg:pb-10">
+        <div className="text-center lg:text-left">
+          <h1
+            id="hero-naglowek"
+            className="anim-fade-up font-display text-[clamp(3.4rem,15.5vw,6rem)] leading-[0.9] font-bold tracking-[-0.035em] lg:text-[clamp(5rem,7.9vw,7.5rem)]"
           >
-            Zamów online
-          </Link>
-          <Link
-            href="/#kontakt"
-            className="rounded-full border border-linia bg-karta px-7 py-3.5 font-bold text-tekst transition-[background-color,transform] hover:scale-[1.02] hover:bg-linia/50"
+            Którą dziś <span className="text-pomidor">kroimy?</span>
+          </h1>
+          <p
+            className="anim-fade-up mx-auto mt-5 max-w-md text-lg leading-relaxed text-tekst-slaby lg:mx-0 lg:mt-8 lg:text-xl"
+            style={{ animationDelay: "90ms" }}
           >
-            Godziny i kontakt
-          </Link>
-        </div>
-        <ul
-          className="anim-fade-up mt-12 flex flex-wrap justify-center gap-2 lg:justify-start"
-          style={{ animationDelay: "360ms" }}
-        >
-          {HERO_CHIPS.map((chip) => (
-            <li
-              key={chip}
-              className="rounded-full border border-linia bg-karta px-4 py-1.5 text-sm font-semibold text-tekst-slaby"
+            {`${pizzaCount(total)} na grubym i\u00a0cienkim cieście, pierogi z\u00a0pieca i\u00a0dowóz pod drzwi.`}
+          </p>
+          <div
+            className="anim-fade-up mt-9 hidden items-center gap-7 lg:flex"
+            style={{ animationDelay: "180ms" }}
+          >
+            <Link
+              href="/#menu"
+              className="inline-flex min-h-14 items-center rounded-full bg-pomidor px-8 text-lg font-bold text-white transition-[background-color,transform] duration-200 hover:bg-pomidor-hover active:scale-[0.98]"
             >
-              {chip}
-            </li>
-          ))}
-        </ul>
+              Zamów online
+            </Link>
+            <Link
+              href="/#kontakt"
+              className="inline-flex min-h-11 items-center font-bold underline decoration-brzeg decoration-2 underline-offset-8 transition-colors hover:text-pomidor hover:decoration-pomidor"
+            >
+              Godziny i dojazd
+            </Link>
+          </div>
+          <p
+            className="anim-fade-up mt-12 hidden text-sm font-semibold text-tekst-slaby lg:block"
+            style={{ animationDelay: "270ms" }}
+          >
+            <span className="whitespace-pre-line">{settings.hours}</span>
+            <span aria-hidden="true" className="mx-3 text-brzeg">
+              ·
+            </span>
+            {RESTAURANT.street}, {RESTAURANT.city}
+          </p>
+        </div>
+
+        <HeroPizza slices={slices} extras={extras} sauces={sauces} />
       </div>
     </section>
   );

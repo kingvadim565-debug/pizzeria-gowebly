@@ -5,6 +5,8 @@ import "./globals.css";
 
 const fraunces = Fraunces({
   variable: "--font-fraunces",
+  // rozmiar optyczny: duże nagłówki dostają cieńsze, szlachetniejsze kreski
+  axes: ["opsz"],
   subsets: ["latin", "latin-ext"],
   display: "swap",
 });

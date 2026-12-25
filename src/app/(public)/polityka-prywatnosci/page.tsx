@@ -23,7 +23,7 @@ export default function PrivacyPolicyPage() {
             danych jest GoWebly, pełne dane i kontakt znajdziesz w{" "}
             <a
               href="https://www.gowebly.pl/polityka-prywatnosci"
-              className="font-bold text-pomidor underline-offset-2 hover:underline"
+              className="font-bold text-pomidor-hover underline underline-offset-4"
             >
               polityce prywatności GoWebly
             </a>
@@ -64,7 +64,7 @@ export default function PrivacyPolicyPage() {
             Ochrony Danych Osobowych. Napisz na{" "}
             <a
               href="mailto:kontakt@gowebly.pl"
-              className="font-bold text-pomidor underline-offset-2 hover:underline"
+              className="font-bold text-pomidor-hover underline underline-offset-4"
             >
               kontakt@gowebly.pl
             </a>

@@ -1,3 +1,4 @@
+import { CartBar } from "@/components/cart/CartBar";
 import { CartDrawer } from "@/components/cart/CartDrawer";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
@@ -17,6 +18,7 @@ export default async function PublicLayout({
         {children}
       </main>
       <Footer settings={settings} />
+      <CartBar />
       <CartDrawer />
     </>
   );

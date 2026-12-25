@@ -54,7 +54,8 @@ export function SimpleItemConfigurator({
             disabled={!variant}
             className="flex-1 rounded-full bg-pomidor px-5 py-3 font-bold text-white transition-colors hover:bg-pomidor-hover disabled:opacity-40"
           >
-            Dodaj do koszyka · {formatGr(totalGr)}
+            Dodaj <span className="max-sm:sr-only">do koszyka</span> ·{" "}
+            {formatGr(totalGr)}
           </button>
         </div>
       }
