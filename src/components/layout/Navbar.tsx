@@ -76,10 +76,10 @@ export function Navbar() {
       >
         <Link
           href="/"
-          className="font-display inline-flex min-h-11 items-center justify-self-start text-[1.9rem] leading-none font-bold tracking-[-0.03em]"
+          className="font-display inline-flex min-h-11 items-center justify-self-start text-[1.45rem] whitespace-nowrap leading-none sm:text-[1.9rem] font-bold tracking-[-0.03em]"
           onClick={() => setMenuOpen(false)}
         >
-          Barney<span className="text-pomidor">.</span>
+          GoWebly Pizza<span className="text-pomidor">.</span>
         </Link>
 
         <ul className="hidden items-center gap-1 lg:flex">

@@ -21,16 +21,16 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   robots: DEMO ? { index: false, follow: false } : undefined,
   title: {
-    default: "Pizzeria Barney — Mogilno",
-    template: "%s | Pizzeria Barney",
+    default: "GoWebly Pizza — Mogilno",
+    template: "%s | GoWebly Pizza",
   },
   description:
-    "Pizzeria Barney w Mogilnie — pizza na grubym i cienkim cieście, pierogi z pieca, przystawki i napoje. Zamów online z dostawą lub odbiorem osobistym.",
+    "GoWebly Pizza w Mogilnie — pizza na grubym i cienkim cieście, pierogi z pieca, przystawki i napoje. Zamów online z dostawą lub odbiorem osobistym.",
   openGraph: {
     type: "website",
     locale: "pl_PL",
-    siteName: "Pizzeria Barney",
-    title: "Pizzeria Barney — Mogilno",
+    siteName: "GoWebly Pizza",
+    title: "GoWebly Pizza — Mogilno",
     description:
       "Pizza na grubym i cienkim cieście, pierogi z pieca i małe co nieco. Zamów online — odbiór osobisty lub dostawa.",
     images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Pizza z pieca" }],

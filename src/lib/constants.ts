@@ -24,7 +24,7 @@ export const SAUCE_PROMO_INFO =
   "Kup 3 sosy w cenie 2 — promocja dostępna na miejscu i przy zamówieniach telefonicznych. Nie dotyczy zamówień online.";
 
 export const RESTAURANT = {
-  name: "Pizzeria Barney",
+  name: "GoWebly Pizza",
   street: "ul. 22 Stycznia",
   postalCode: "88-300",
   city: "Mogilno",

@@ -16,7 +16,7 @@ export default async function AdminLoginPage() {
     <main className="flex min-h-dvh items-center justify-center px-4">
       <div className="w-full max-w-sm rounded-3xl border border-linia bg-karta p-8 shadow-xl shadow-tekst/5">
         <p className="font-display text-2xl font-bold">
-          Barney<span className="text-pomidor">.</span>
+          GoWebly Pizza<span className="text-pomidor">.</span>
         </p>
         <h1 className="mt-1 mb-6 text-sm font-semibold text-tekst-slaby">
           Panel administracyjny — zaloguj się

@@ -27,7 +27,7 @@ export const PIZZA_CATEGORIES: {
 }[] = [
   {
     slug: "barney",
-    name: "Pizza „Barney” — na grubym cieście",
+    name: "Pizza na grubym cieście",
     items: [
       {
         no: "1",

@@ -9,7 +9,7 @@ test.describe("Strona główna", () => {
 
     await page.goto("/");
 
-    await expect(page).toHaveTitle(/Pizzeria Barney/);
+    await expect(page).toHaveTitle(/GoWebly Pizza/);
     await expect(
       page.getByRole("heading", { name: "Którą dziś kroimy?" }),
     ).toBeVisible();

@@ -34,7 +34,7 @@ export default async function PaymentPage({
       <div className="rounded-3xl border border-linia bg-karta p-6 shadow-xl shadow-tekst/5 sm:p-8">
         <div className="flex items-center justify-between gap-4">
           <p className="font-display text-xl font-bold">
-            Barney<span className="text-pomidor">.</span> Pay
+            GoWebly Pizza<span className="text-pomidor">.</span> Pay
           </p>
           <span className="rounded-full bg-ser/25 px-3 py-1 text-xs font-extrabold tracking-wider text-tekst">
             TRYB TESTOWY

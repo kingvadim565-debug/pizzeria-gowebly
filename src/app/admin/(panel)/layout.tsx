@@ -4,7 +4,7 @@ import { logoutAction } from "@/app/admin/login/actions";
 import { requireAdmin } from "@/lib/admin-guard";
 
 export const metadata: Metadata = {
-  title: { default: "Panel — Pizzeria Barney", template: "%s | Panel Barney" },
+  title: { default: "Panel — GoWebly Pizza", template: "%s | Panel GoWebly Pizza" },
   robots: { index: false, follow: false },
 };
 
@@ -25,7 +25,7 @@ export default async function AdminLayout({
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
           <div className="flex items-center gap-6">
             <Link href="/admin" className="font-display text-xl font-bold">
-              Barney<span className="text-ser">.</span>{" "}
+              GoWebly Pizza<span className="text-ser">.</span>{" "}
               <span className="text-sm font-semibold text-tlo/60">panel</span>
             </Link>
             <nav aria-label="Nawigacja panelu" className="flex gap-1">

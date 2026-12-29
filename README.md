@@ -1,4 +1,4 @@
-# Pizzeria „Barney” — Mogilno
+# GoWebly Pizza (strona pokazowa)
 
 Produkcyjna strona pizzerii: minimalistyczny landing z animowanym menu
 (naprzemienny „zygzak”), koszykiem i zamówieniami online oraz bezpiecznym
